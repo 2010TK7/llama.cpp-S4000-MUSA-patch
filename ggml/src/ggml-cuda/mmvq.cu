@@ -637,18 +637,13 @@ static constexpr __host__ __device__ bool mmvq_two_rows_ncols1(ggml_type type) {
 
 static constexpr __host__ __device__ int calc_rows_per_block(ggml_type type, int ncols_dst, int table_id, bool small_k = false, int nwarps = 1) {
 #if defined(GGML_USE_MUSA)
-    // S4000, one token: one row per warp keeps more loads in flight, but only pays off for these types
+    // S4000, one token: one row per warp keeps more loads in flight, but only pays off for measured types
     if (table_id == MMVQ_PARAMETERS_GENERIC && ncols_dst == 1 && !small_k) {
         switch (type) {
             case GGML_TYPE_Q4_0:
             case GGML_TYPE_Q4_1:
-            case GGML_TYPE_Q5_0:
-            case GGML_TYPE_Q5_1:
             case GGML_TYPE_Q8_0:
-            case GGML_TYPE_Q2_K:
             case GGML_TYPE_Q4_K:
-            case GGML_TYPE_Q6_K:
-            case GGML_TYPE_IQ1_M:
             case GGML_TYPE_NVFP4:
                 return nwarps;
             default:
