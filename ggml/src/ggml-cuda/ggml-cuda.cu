@@ -431,10 +431,18 @@ static ggml_cuda_device_info ggml_cuda_init() {
         info.devices[id].nsm        = prop.multiProcessorCount;
         info.devices[id].smpb       = prop.sharedMemPerBlock;
         info.devices[id].warp_size  = prop.warpSize;
+#if defined(GGML_USE_MUSA)
+        // QY2 (MTT S4000) reports warpSize 128, but the kernels are built for GGML_CUDA_MUSA_WARP_SIZE
+        info.devices[id].warp_size = GGML_CUDA_MUSA_WARP_SIZE;
+#endif // GGML_USE_MUSA
 
         int supports_coop_launch = 0;
         CUDA_CHECK(cudaDeviceGetAttribute(&supports_coop_launch, cudaDevAttrCooperativeLaunch, physical_id));
         info.devices[id].supports_cooperative_launch = !!supports_coop_launch;
+#if defined(GGML_USE_MUSA)
+        // musaLaunchCooperativeKernel is still a stub, so grid.sync() can deadlock
+        info.devices[id].supports_cooperative_launch = false;
+#endif // defined(GGML_USE_MUSA)
 
 #if defined(GGML_USE_HIP)
         info.devices[id].smpbo = prop.sharedMemPerBlock;
