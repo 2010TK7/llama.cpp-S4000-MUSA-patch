@@ -251,6 +251,27 @@ static const char * cu_get_error_str(CUresult err) {
 #endif
 
 #if !defined(GGML_USE_HIP)
+#if defined(GGML_USE_MUSA)
+// mcc gives every kernel some static shared memory, and static + dynamic must not exceed smpbo
+template <typename F>
+static size_t ggml_cuda_musa_max_dynamic_smem(F * kernel, const size_t smpbo) {
+    musaFuncAttributes attr;
+    CUDA_CHECK(musaFuncGetAttributes(&attr, kernel));
+    return smpbo > attr.sharedSizeBytes ? smpbo - attr.sharedSizeBytes : 0;
+}
+
+#    define CUDA_SET_SHARED_MEMORY_LIMIT(kernel, nbytes)                                                       \
+        do {                                                                                                   \
+            static bool shared_memory_limit_raised[GGML_CUDA_MAX_DEVICES] = { false };                         \
+            const int   id                                                = ggml_cuda_get_device();            \
+            if (!shared_memory_limit_raised[id]) {                                                             \
+                const size_t smem_max = ggml_cuda_musa_max_dynamic_smem(kernel, ggml_cuda_info().devices[id].smpbo); \
+                const size_t smem_req = std::min((size_t) (nbytes), smem_max);                                 \
+                CUDA_CHECK(cudaFuncSetAttribute(kernel, cudaFuncAttributeMaxDynamicSharedMemorySize, (int) smem_req)); \
+                shared_memory_limit_raised[id] = true;                                                         \
+            }                                                                                                  \
+        } while (0)
+#else
 #    define CUDA_SET_SHARED_MEMORY_LIMIT(kernel, nbytes)                                                       \
         do {                                                                                                   \
             static bool shared_memory_limit_raised[GGML_CUDA_MAX_DEVICES] = { false };                         \
@@ -260,6 +281,7 @@ static const char * cu_get_error_str(CUresult err) {
                 shared_memory_limit_raised[id] = true;                                                         \
             }                                                                                                  \
         } while (0)
+#endif // GGML_USE_MUSA
 #else
 #    define CUDA_SET_SHARED_MEMORY_LIMIT(kernel, nbytes) \
         do {                                             \
@@ -412,9 +434,16 @@ static bool ggml_cuda_is_aligned(const ggml_tensor * tensor, const size_t alignm
            tensor->nb[3] % alignment == 0;
 }
 
+#if defined(GGML_USE_MUSA)
+// warp size the device code is built for on all MUSA archs; the host warp_size must match it
+#define GGML_CUDA_MUSA_WARP_SIZE 32
+#endif // defined(GGML_USE_MUSA)
+
 static constexpr __device__ int ggml_cuda_get_physical_warp_size() {
 #if defined(GGML_USE_HIP) && (defined(__GFX9__) || defined(__GFX8__))
     return 64;
+#elif defined(GGML_USE_MUSA)
+    return GGML_CUDA_MUSA_WARP_SIZE;
 #else
     return 32;
 #endif // defined(GGML_USE_HIP) && (defined(__GFX9__) || defined(__GFX8__))
