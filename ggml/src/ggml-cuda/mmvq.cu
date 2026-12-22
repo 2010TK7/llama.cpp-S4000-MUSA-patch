@@ -1503,6 +1503,23 @@ static void mul_mat_vec_q_switch_ncols_dst(
         } break;
         case 4: {
             constexpr int c_ncols_dst = 4;
+#if defined(GGML_USE_MUSA)
+            if constexpr (type == GGML_TYPE_IQ4_XS) {
+                // Only these shapes gained with 4 rows on S4000; GQA and other shapes stay on stock.
+                const bool use_musa_r4 = table_id == MMVQ_PARAMETERS_GENERIC && !has_ids &&
+                    ((ncols_x == 14336 && nrows_x == 4096) || (ncols_x == 4096 && nrows_x == 14336) ||
+                     (ncols_x == 4096 && nrows_x == 4096));
+                if (use_musa_r4) {
+                    const std::pair<dim3, dim3> dims = calc_launch_params<type, 4>(c_ncols_dst, nrows_x, nchannels_dst, nsamples_dst, warp_size, table_id);
+                    mul_mat_vec_q_switch_fusion<type, c_ncols_dst, false, false, 4>(
+                        vx, vy, ids, fusion, dst, type_dst, ncols_x, nchannels_y_fd, stride_row_x, stride_col_y, stride_col_dst,
+                        channel_ratio_fd, stride_channel_x, stride_channel_y, stride_channel_dst,
+                        sample_ratio_fd, stride_sample_x, stride_sample_y, stride_sample_dst,
+                        dims.first, dims.second, 0, ids_stride, stream);
+                    return;
+                }
+            }
+#endif // defined(GGML_USE_MUSA)
             std::pair<dim3, dim3> dims = calc_launch_params<type>(c_ncols_dst, nrows_x, nchannels_dst, nsamples_dst, warp_size, table_id);
             mul_mat_vec_q_switch_fusion<type, c_ncols_dst>(vx, vy, ids, fusion, dst, type_dst, ncols_x, nchannels_y_fd, stride_row_x, stride_col_y, stride_col_dst,
                  channel_ratio_fd, stride_channel_x, stride_channel_y, stride_channel_dst,
