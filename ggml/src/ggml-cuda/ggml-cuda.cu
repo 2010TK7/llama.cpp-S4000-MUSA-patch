@@ -409,10 +409,18 @@ static ggml_cuda_device_info ggml_cuda_init() {
         info.devices[id].nsm        = prop.multiProcessorCount;
         info.devices[id].smpb       = prop.sharedMemPerBlock;
         info.devices[id].warp_size  = prop.warpSize;
+#if defined(GGML_USE_MUSA)
+        // QY2 (MTT S4000) reports warpSize 128, but the kernels are built for GGML_CUDA_MUSA_WARP_SIZE
+        info.devices[id].warp_size = GGML_CUDA_MUSA_WARP_SIZE;
+#endif // GGML_USE_MUSA
 
         int supports_coop_launch = 0;
         CUDA_CHECK(cudaDeviceGetAttribute(&supports_coop_launch, cudaDevAttrCooperativeLaunch, physical_id));
         info.devices[id].supports_cooperative_launch = !!supports_coop_launch;
+#if defined(GGML_USE_MUSA)
+        // musaLaunchCooperativeKernel is still a stub, so grid.sync() can deadlock
+        info.devices[id].supports_cooperative_launch = false;
+#endif // defined(GGML_USE_MUSA)
 
 #if defined(GGML_USE_HIP)
         info.devices[id].smpbo = prop.sharedMemPerBlock;
@@ -2278,7 +2286,12 @@ static bool ggml_cuda_mul_mat(ggml_backend_cuda_context & ctx, const ggml_tensor
         ggml_cuda_mul_mat_q_few(ctx, src0, src1, nullptr, dst, scale_fold ? &fusion : nullptr);
         return scale_fold;
     }
-    if (ggml_cuda_should_use_mmq(src0->type, cc, ne11, /*n_experts =*/ 0)) {
+    bool use_mmq = ggml_cuda_should_use_mmq(src0->type, cc, ne11, /*n_experts =*/ 0);
+#if defined(GGML_USE_MUSA)
+    // the muBLAS path needs an f16 conversion of src0, which non-contiguous K/IQ/FP4 quants do not have
+    use_mmq = use_mmq || (ggml_is_quantized(src0->type) && !ggml_is_contiguous(src0) && ggml_get_to_fp16_nc_cuda(src0->type) == nullptr);
+#endif // defined(GGML_USE_MUSA)
+    if (use_mmq) {
         ggml_cuda_mul_mat_q(ctx, src0, src1, nullptr, dst, scale_fold ? &fusion : nullptr);
         return scale_fold;
     }
