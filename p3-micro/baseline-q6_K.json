@@ -1,0 +1,337 @@
+{
+  "format": "q6_K",
+  "cells": [
+    {
+      "m": 13824,
+      "n": 1,
+      "k": 5120,
+      "rounds": [
+        {
+          "round": 1,
+          "us": 343.51,
+          "gflops": 412.09
+        },
+        {
+          "round": 2,
+          "us": 343.17,
+          "gflops": 412.51
+        }
+      ],
+      "tokens_per_sec": 2914.07549822772,
+      "effective_gbps": 169.1935546875,
+      "bytes_per_element": 0.8203125,
+      "tokens_per_sec_mean": 2912.5920048466432,
+      "effective_gbps_mean": 169.10742187499997
+    },
+    {
+      "m": 13824,
+      "n": 2,
+      "k": 5120,
+      "rounds": [
+        {
+          "round": 1,
+          "us": 411.42,
+          "gflops": 688.14
+        },
+        {
+          "round": 2,
+          "us": 411.78,
+          "gflops": 687.54
+        }
+      ],
+      "tokens_per_sec": 4856.957329644098,
+      "effective_gbps": 281.998828125,
+      "bytes_per_element": 0.8203125,
+      "tokens_per_sec_mean": 4859.0766059027765,
+      "effective_gbps_mean": 282.12187499999993
+    },
+    {
+      "m": 13824,
+      "n": 4,
+      "k": 5120,
+      "rounds": [
+        {
+          "round": 1,
+          "us": 733.0,
+          "gflops": 772.49
+        },
+        {
+          "round": 2,
+          "us": 733.4,
+          "gflops": 772.07
+        }
+      ],
+      "tokens_per_sec": 5454.098736798322,
+      "effective_gbps": 316.6693359375,
+      "bytes_per_element": 0.8203125,
+      "tokens_per_sec_mean": 5455.582230179398,
+      "effective_gbps_mean": 316.75546875
+    },
+    {
+      "m": 13824,
+      "n": 6,
+      "k": 5120,
+      "rounds": [
+        {
+          "round": 1,
+          "us": 1196.43,
+          "gflops": 709.9
+        },
+        {
+          "round": 2,
+          "us": 1196.44,
+          "gflops": 709.9
+        }
+      ],
+      "tokens_per_sec": 5014.914053457755,
+      "effective_gbps": 291.169921875,
+      "bytes_per_element": 0.8203125,
+      "tokens_per_sec_mean": 5014.914053457755,
+      "effective_gbps_mean": 291.169921875
+    },
+    {
+      "m": 13824,
+      "n": 8,
+      "k": 5120,
+      "rounds": [
+        {
+          "round": 1,
+          "us": 1627.96,
+          "gflops": 695.63
+        },
+        {
+          "round": 2,
+          "us": 1627.38,
+          "gflops": 695.88
+        }
+      ],
+      "tokens_per_sec": 4915.873209635417,
+      "effective_gbps": 285.41953125,
+      "bytes_per_element": 0.8203125,
+      "tokens_per_sec_mean": 4914.9901778609665,
+      "effective_gbps_mean": 285.36826171875
+    },
+    {
+      "m": 5120,
+      "n": 1,
+      "k": 5120,
+      "rounds": [
+        {
+          "round": 1,
+          "us": 145.76,
+          "gflops": 359.69
+        },
+        {
+          "round": 2,
+          "us": 145.78,
+          "gflops": 359.65
+        }
+      ],
+      "tokens_per_sec": 6859.779357910156,
+      "effective_gbps": 147.5126953125,
+      "bytes_per_element": 0.8203125,
+      "tokens_per_sec_mean": 6860.160827636718,
+      "effective_gbps_mean": 147.52089843749997
+    },
+    {
+      "m": 5120,
+      "n": 2,
+      "k": 5120,
+      "rounds": [
+        {
+          "round": 1,
+          "us": 177.89,
+          "gflops": 589.46
+        },
+        {
+          "round": 2,
+          "us": 177.97,
+          "gflops": 589.2
+        }
+      ],
+      "tokens_per_sec": 11238.09814453125,
+      "effective_gbps": 241.6640625,
+      "bytes_per_element": 0.8203125,
+      "tokens_per_sec_mean": 11240.577697753906,
+      "effective_gbps_mean": 241.7173828125
+    },
+    {
+      "m": 5120,
+      "n": 4,
+      "k": 5120,
+      "rounds": [
+        {
+          "round": 1,
+          "us": 316.35,
+          "gflops": 662.92
+        },
+        {
+          "round": 2,
+          "us": 316.12,
+          "gflops": 663.4
+        }
+      ],
+      "tokens_per_sec": 12653.350830078125,
+      "effective_gbps": 272.09765625,
+      "bytes_per_element": 0.8203125,
+      "tokens_per_sec_mean": 12648.773193359375,
+      "effective_gbps_mean": 271.99921875
+    },
+    {
+      "m": 5120,
+      "n": 6,
+      "k": 5120,
+      "rounds": [
+        {
+          "round": 1,
+          "us": 487.54,
+          "gflops": 645.22
+        },
+        {
+          "round": 2,
+          "us": 487.69,
+          "gflops": 645.03
+        }
+      ],
+      "tokens_per_sec": 12302.970886230469,
+      "effective_gbps": 264.5630859375,
+      "bytes_per_element": 0.8203125,
+      "tokens_per_sec_mean": 12304.78286743164,
+      "effective_gbps_mean": 264.60205078125
+    },
+    {
+      "m": 5120,
+      "n": 8,
+      "k": 5120,
+      "rounds": [
+        {
+          "round": 1,
+          "us": 652.08,
+          "gflops": 643.22
+        },
+        {
+          "round": 2,
+          "us": 652.27,
+          "gflops": 643.03
+        }
+      ],
+      "tokens_per_sec": 12264.823913574219,
+      "effective_gbps": 263.7427734375,
+      "bytes_per_element": 0.8203125,
+      "tokens_per_sec_mean": 12266.63589477539,
+      "effective_gbps_mean": 263.78173828125
+    },
+    {
+      "m": 5120,
+      "n": 1,
+      "k": 13824,
+      "rounds": [
+        {
+          "round": 1,
+          "us": 293.95,
+          "gflops": 481.57
+        },
+        {
+          "round": 2,
+          "us": 293.84,
+          "gflops": 481.74
+        }
+      ],
+      "tokens_per_sec": 3403.1338161892363,
+      "effective_gbps": 197.588671875,
+      "bytes_per_element": 0.8203125,
+      "tokens_per_sec_mean": 3402.53335458261,
+      "effective_gbps_mean": 197.55380859375
+    },
+    {
+      "m": 5120,
+      "n": 2,
+      "k": 13824,
+      "rounds": [
+        {
+          "round": 1,
+          "us": 383.6,
+          "gflops": 738.05
+        },
+        {
+          "round": 2,
+          "us": 383.45,
+          "gflops": 738.33
+        }
+      ],
+      "tokens_per_sec": 5215.750800238715,
+      "effective_gbps": 302.8306640625,
+      "bytes_per_element": 0.8203125,
+      "tokens_per_sec_mean": 5214.761804651331,
+      "effective_gbps_mean": 302.7732421875
+    },
+    {
+      "m": 5120,
+      "n": 4,
+      "k": 13824,
+      "rounds": [
+        {
+          "round": 1,
+          "us": 703.27,
+          "gflops": 805.14
+        },
+        {
+          "round": 2,
+          "us": 702.75,
+          "gflops": 805.74
+        }
+      ],
+      "tokens_per_sec": 5691.952175564236,
+      "effective_gbps": 330.479296875,
+      "bytes_per_element": 0.8203125,
+      "tokens_per_sec_mean": 5689.832899305556,
+      "effective_gbps_mean": 330.35625
+    },
+    {
+      "m": 5120,
+      "n": 6,
+      "k": 13824,
+      "rounds": [
+        {
+          "round": 1,
+          "us": 1171.85,
+          "gflops": 724.79
+        },
+        {
+          "round": 2,
+          "us": 1171.7,
+          "gflops": 724.89
+        }
+      ],
+      "tokens_per_sec": 5120.807223849826,
+      "effective_gbps": 297.3181640625,
+      "bytes_per_element": 0.8203125,
+      "tokens_per_sec_mean": 5120.454011140046,
+      "effective_gbps_mean": 297.29765624999993
+    },
+    {
+      "m": 5120,
+      "n": 8,
+      "k": 13824,
+      "rounds": [
+        {
+          "round": 1,
+          "us": 1595.11,
+          "gflops": 709.96
+        },
+        {
+          "round": 2,
+          "us": 1595.46,
+          "gflops": 709.8
+        }
+      ],
+      "tokens_per_sec": 5014.207628038194,
+      "effective_gbps": 291.12890625,
+      "bytes_per_element": 0.8203125,
+      "tokens_per_sec_mean": 5014.772768373842,
+      "effective_gbps_mean": 291.16171875
+    }
+  ],
+  "correctness_log": "/root/p3-micro/baseline-q6_K-test.log",
+  "correctness": "15/15"
+}

@@ -13153,6 +13153,14 @@ static std::vector<std::unique_ptr<test_case>> make_test_cases_eval() {
     std::vector<std::unique_ptr<test_case>> test_cases;
     std::default_random_engine rng(0);
 
+    for (ggml_type type_a : {GGML_TYPE_Q6_K, GGML_TYPE_IQ4_XS}) {
+        for (int n : {1, 2, 4, 6, 8}) {
+            for (auto [m, k] : {std::pair<int64_t, int64_t>{13824, 5120}, {5120, 5120}, {5120, 13824}}) {
+                test_cases.emplace_back(new test_mul_mat(type_a, GGML_TYPE_F32, m, n, k, {1, 1}, {1, 1}));
+            }
+        }
+    }
+
     // unary ops
     test_cases.emplace_back(new test_unary_softplus_neg());
     test_cases.emplace_back(new test_unary_elu_small(-1e-5f));
@@ -17781,6 +17789,14 @@ static std::vector<std::unique_ptr<test_case>> make_test_cases_perf() {
         for (ggml_type type_a : all_types) {
             for (ggml_type type_b : {GGML_TYPE_F32}) {
                 test_cases.emplace_back(new test_mul_mat(type_a, type_b, 4096, bs, 14336, {1,  1}, {1, 1}));
+            }
+        }
+    }
+
+    for (ggml_type type_a : {GGML_TYPE_Q6_K, GGML_TYPE_IQ4_XS}) {
+        for (int n : {1, 2, 4, 6, 8}) {
+            for (auto [m, k] : {std::pair<int64_t, int64_t>{13824, 5120}, {5120, 5120}, {5120, 13824}}) {
+                test_cases.emplace_back(new test_mul_mat(type_a, GGML_TYPE_F32, m, n, k, {1, 1}, {1, 1}));
             }
         }
     }

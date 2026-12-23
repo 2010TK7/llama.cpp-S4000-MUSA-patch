@@ -1,0 +1,26 @@
+{
+  "format": "q6_K",
+  "config": {
+    "block_N": 128,
+    "block_K": 32,
+    "threads": 128,
+    "num_stages": 0
+  },
+  "cells": [
+    {
+      "m": 13824,
+      "n": 1,
+      "k": 5120,
+      "complete": false,
+      "synthetic": {
+        "pass": false,
+        "mismatches": 1,
+        "max_abs": 0.003692626953125,
+        "max_rel": 0.01487349019986017
+      },
+      "death": "numeric",
+      "error": "numeric death q6_K (13824, 1, 5120) synthetic",
+      "traceback": "Traceback (most recent call last):\n  File \"/root/p3-micro/run_tilelang.py\", line 73, in main\n    raise RuntimeError(f'numeric death {fmt} {key} {data_name}')\nRuntimeError: numeric death q6_K (13824, 1, 5120) synthetic\n"
+    }
+  ]
+}

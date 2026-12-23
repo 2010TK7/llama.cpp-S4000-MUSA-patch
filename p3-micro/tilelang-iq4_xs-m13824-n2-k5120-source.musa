@@ -1,0 +1,142 @@
+#include <tl_templates/musa/common.h>
+#include <tl_templates/musa/cvt.h>
+#include <tl_templates/musa/fop.h>
+#include <tl_templates/musa/accelerated_ops.h>
+#include <tl_templates/musa/intrin.h>
+#include <tl_templates/musa/gemm.h>
+#include <tl_templates/musa/copy.h>
+#include <tl_templates/musa/barrier.h>
+#include <tl_templates/musa/reduce.h>
+#include <tl_templates/musa/scan.h>
+#include <tl_templates/musa/threadblock_swizzle.h>
+#include <tl_templates/musa/debug.h>
+
+extern "C" __global__ void kernel_kernel(const half_t* __restrict__ A, float* __restrict__ C, const half_t* __restrict__ D, const uchar* __restrict__ QS, const ushort* __restrict__ ScalesH, const uchar* __restrict__ ScalesL, const half_t* __restrict__ Values);
+extern "C" __global__ void __launch_bounds__(128, 1) kernel_kernel(const half_t* __restrict__ A, float* __restrict__ C, const half_t* __restrict__ D, const uchar* __restrict__ QS, const ushort* __restrict__ ScalesH, const uchar* __restrict__ ScalesL, const half_t* __restrict__ Values) {
+  float Ct_local[2];
+  extern __shared__ __align__(4096) half_t A_shared[];
+  float B_deq[32];
+  half_t D_local_cast[16];
+  uchar ScalesL_local_cast_1[16];
+  ushort ScalesH_local_cast_2[16];
+  half_t Values_local_cast_3[16];
+  half_t A_shared_local_cast_4[8];
+  float Ct_local_clear[2];
+  float broadcast_var = 0x0p+0f/*0.000000e+00*/;
+  *(tl_f2*)(Ct_local + 0) = (tl_f2{static_cast<float>(broadcast_var), static_cast<float>(broadcast_var)});
+  for (int ko = 0; ko < 160; ++ko) {
+    __syncthreads_lm();
+    tl::cp_async_gs<8>((&(A_shared[(((int)threadIdx.x) * 4)])), (&(A[((((((int)threadIdx.x) >> 3) * 5120) + (ko * 32)) + ((((int)threadIdx.x) & 7) * 4))])));
+    tl::cp_async_commit();
+    tl::cp_async_wait<0>();
+    #pragma unroll
+    for (int i = 0; i < 2; ++i) {
+      for (int vec_copy = 0; vec_copy < 2; ++vec_copy) {
+        *(tl_h8*)(D_local_cast + (vec_copy * 8)) = (tl_h8{make_tl_h_elem(half_t(static_cast<float>(D[((((((int)blockIdx.x) * 2560) + (i * 1280)) + ((((int)threadIdx.x) >> 1) * 20)) + (ko >> 3))]))), make_tl_h_elem(half_t(static_cast<float>(D[((((((int)blockIdx.x) * 2560) + (i * 1280)) + ((((int)threadIdx.x) >> 1) * 20)) + (ko >> 3))]))), make_tl_h_elem(half_t(static_cast<float>(D[((((((int)blockIdx.x) * 2560) + (i * 1280)) + ((((int)threadIdx.x) >> 1) * 20)) + (ko >> 3))]))), make_tl_h_elem(half_t(static_cast<float>(D[((((((int)blockIdx.x) * 2560) + (i * 1280)) + ((((int)threadIdx.x) >> 1) * 20)) + (ko >> 3))]))), make_tl_h_elem(half_t(static_cast<float>(D[((((((int)blockIdx.x) * 2560) + (i * 1280)) + ((((int)threadIdx.x) >> 1) * 20)) + (ko >> 3))]))), make_tl_h_elem(half_t(static_cast<float>(D[((((((int)blockIdx.x) * 2560) + (i * 1280)) + ((((int)threadIdx.x) >> 1) * 20)) + (ko >> 3))]))), make_tl_h_elem(half_t(static_cast<float>(D[((((((int)blockIdx.x) * 2560) + (i * 1280)) + ((((int)threadIdx.x) >> 1) * 20)) + (ko >> 3))]))), make_tl_h_elem(half_t(static_cast<float>(D[((((((int)blockIdx.x) * 2560) + (i * 1280)) + ((((int)threadIdx.x) >> 1) * 20)) + (ko >> 3))])))});
+      }
+      *(uint4*)(ScalesL_local_cast_1 + 0) = make_uint4(ScalesL[((((((int)blockIdx.x) * 10240) + (i * 5120)) + ((((int)threadIdx.x) >> 1) * 80)) + (ko >> 1))], ScalesL[((((((int)blockIdx.x) * 10240) + (i * 5120)) + ((((int)threadIdx.x) >> 1) * 80)) + (ko >> 1))], ScalesL[((((((int)blockIdx.x) * 10240) + (i * 5120)) + ((((int)threadIdx.x) >> 1) * 80)) + (ko >> 1))], ScalesL[((((((int)blockIdx.x) * 10240) + (i * 5120)) + ((((int)threadIdx.x) >> 1) * 80)) + (ko >> 1))], ScalesL[((((((int)blockIdx.x) * 10240) + (i * 5120)) + ((((int)threadIdx.x) >> 1) * 80)) + (ko >> 1))], ScalesL[((((((int)blockIdx.x) * 10240) + (i * 5120)) + ((((int)threadIdx.x) >> 1) * 80)) + (ko >> 1))], ScalesL[((((((int)blockIdx.x) * 10240) + (i * 5120)) + ((((int)threadIdx.x) >> 1) * 80)) + (ko >> 1))], ScalesL[((((((int)blockIdx.x) * 10240) + (i * 5120)) + ((((int)threadIdx.x) >> 1) * 80)) + (ko >> 1))], ScalesL[((((((int)blockIdx.x) * 10240) + (i * 5120)) + ((((int)threadIdx.x) >> 1) * 80)) + (ko >> 1))], ScalesL[((((((int)blockIdx.x) * 10240) + (i * 5120)) + ((((int)threadIdx.x) >> 1) * 80)) + (ko >> 1))], ScalesL[((((((int)blockIdx.x) * 10240) + (i * 5120)) + ((((int)threadIdx.x) >> 1) * 80)) + (ko >> 1))], ScalesL[((((((int)blockIdx.x) * 10240) + (i * 5120)) + ((((int)threadIdx.x) >> 1) * 80)) + (ko >> 1))], ScalesL[((((((int)blockIdx.x) * 10240) + (i * 5120)) + ((((int)threadIdx.x) >> 1) * 80)) + (ko >> 1))], ScalesL[((((((int)blockIdx.x) * 10240) + (i * 5120)) + ((((int)threadIdx.x) >> 1) * 80)) + (ko >> 1))], ScalesL[((((((int)blockIdx.x) * 10240) + (i * 5120)) + ((((int)threadIdx.x) >> 1) * 80)) + (ko >> 1))], ScalesL[((((((int)blockIdx.x) * 10240) + (i * 5120)) + ((((int)threadIdx.x) >> 1) * 80)) + (ko >> 1))]);
+      for (int vec_copy_1 = 0; vec_copy_1 < 2; ++vec_copy_1) {
+        *(uint4*)(ScalesH_local_cast_2 + (vec_copy_1 * 8)) = make_uint4(ScalesH[((((((int)blockIdx.x) * 2560) + (i * 1280)) + ((((int)threadIdx.x) >> 1) * 20)) + (ko >> 3))], ScalesH[((((((int)blockIdx.x) * 2560) + (i * 1280)) + ((((int)threadIdx.x) >> 1) * 20)) + (ko >> 3))], ScalesH[((((((int)blockIdx.x) * 2560) + (i * 1280)) + ((((int)threadIdx.x) >> 1) * 20)) + (ko >> 3))], ScalesH[((((((int)blockIdx.x) * 2560) + (i * 1280)) + ((((int)threadIdx.x) >> 1) * 20)) + (ko >> 3))], ScalesH[((((((int)blockIdx.x) * 2560) + (i * 1280)) + ((((int)threadIdx.x) >> 1) * 20)) + (ko >> 3))], ScalesH[((((((int)blockIdx.x) * 2560) + (i * 1280)) + ((((int)threadIdx.x) >> 1) * 20)) + (ko >> 3))], ScalesH[((((((int)blockIdx.x) * 2560) + (i * 1280)) + ((((int)threadIdx.x) >> 1) * 20)) + (ko >> 3))], ScalesH[((((((int)blockIdx.x) * 2560) + (i * 1280)) + ((((int)threadIdx.x) >> 1) * 20)) + (ko >> 3))]);
+      }
+      for (int vec_copy_2 = 0; vec_copy_2 < 16; ++vec_copy_2) {
+        Values_local_cast_3[vec_copy_2] = Values[((((int)QS[(((((((int)blockIdx.x) * 327680) + (i * 163840)) + ((((int)threadIdx.x) >> 1) * 2560)) + (ko * 16)) + vec_copy_2)]) >> ((((int)threadIdx.x) & 1) * 4)) & 15)];
+      }
+      for (int vec = 0; vec < 4; ++vec) {
+        int broadcast_var_1 = 15;
+        int broadcast_var_2 = 3;
+        int broadcast_var_3 = 4;
+        int broadcast_var_4 = 32;
+        tl_f4 __1;
+        tl_h4 __2;
+        int4 __3;
+          int4 __4;
+            int4 __5;
+              int4 __6;
+                int4 __7;
+                uint v_ = *(uint*)(ScalesL_local_cast_1 + (vec * 4));
+                __7.x = (int)(((unsigned char)(v_ >> 0)));
+                __7.y = (int)(((unsigned char)(v_ >> 8)));
+                __7.z = (int)(((unsigned char)(v_ >> 16)));
+                __7.w = (int)(((unsigned char)(v_ >> 24)));
+                int4 v__1 = make_int4(((ko & 1) * 4), ((ko & 1) * 4), ((ko & 1) * 4), ((ko & 1) * 4));
+                __6.x = (__7.x >> v__1.x);
+                __6.y = (__7.y >> v__1.y);
+                __6.z = (__7.z >> v__1.z);
+                __6.w = (__7.w >> v__1.w);
+              int4 v__2 = make_int4(broadcast_var_1, broadcast_var_1, broadcast_var_1, broadcast_var_1);
+              __5.x = (__6.x & v__2.x);
+              __5.y = (__6.y & v__2.y);
+              __5.z = (__6.z & v__2.z);
+              __5.w = (__6.w & v__2.w);
+            int4 __8;
+              int4 __9;
+                int4 __10;
+                  int4 __11;
+                  ushort4 v__3 = *(ushort4*)(ScalesH_local_cast_2 + (vec * 4));
+                  __11.x = (int)(v__3.x);
+                  __11.y = (int)(v__3.y);
+                  __11.z = (int)(v__3.z);
+                  __11.w = (int)(v__3.w);
+                  int4 v__4 = make_int4(((ko & 7) * 2), ((ko & 7) * 2), ((ko & 7) * 2), ((ko & 7) * 2));
+                  __10.x = (__11.x >> v__4.x);
+                  __10.y = (__11.y >> v__4.y);
+                  __10.z = (__11.z >> v__4.z);
+                  __10.w = (__11.w >> v__4.w);
+                int4 v__5 = make_int4(broadcast_var_2, broadcast_var_2, broadcast_var_2, broadcast_var_2);
+                __9.x = (__10.x & v__5.x);
+                __9.y = (__10.y & v__5.y);
+                __9.z = (__10.z & v__5.z);
+                __9.w = (__10.w & v__5.w);
+              int4 v__6 = make_int4(broadcast_var_3, broadcast_var_3, broadcast_var_3, broadcast_var_3);
+              __8.x = (__9.x << v__6.x);
+              __8.y = (__9.y << v__6.y);
+              __8.z = (__9.z << v__6.z);
+              __8.w = (__9.w << v__6.w);
+            __4.x = (__5.x | __8.x);
+            __4.y = (__5.y | __8.y);
+            __4.z = (__5.z | __8.z);
+            __4.w = (__5.w | __8.w);
+          int4 v__7 = make_int4(broadcast_var_4, broadcast_var_4, broadcast_var_4, broadcast_var_4);
+          __3.x = (__4.x-v__7.x);
+          __3.y = (__4.y-v__7.y);
+          __3.z = (__4.z-v__7.z);
+          __3.w = (__4.w-v__7.w);
+        __2[0] = make_tl_h_elem(half_t(static_cast<float>((half_t)(__3.x))));
+        __2[1] = make_tl_h_elem(half_t(static_cast<float>((half_t)(__3.y))));
+        __2[2] = make_tl_h_elem(half_t(static_cast<float>((half_t)(__3.z))));
+        __2[3] = make_tl_h_elem(half_t(static_cast<float>((half_t)(__3.w))));
+        tl_h4 v__8 = tl::mul4(tl::mul4(*(tl_h4*)(D_local_cast + (vec * 4)), __2), *(tl_h4*)(Values_local_cast_3 + (vec * 4)));
+        ((float4*)(&__1))[0] = tl::cvt_half_to_float_x4(((tl::half4_t*)(&v__8))[0]);
+        *(tl_f4*)(B_deq + ((i * 16) + (vec * 4))) = __1;
+      }
+    }
+    __syncthreads_lm();
+    #pragma unroll
+    for (int i_1 = 0; i_1 < 4; ++i_1) {
+      *(tl_h8*)(A_shared_local_cast_4 + 0) = *(tl_h8*)(A_shared + (((((int)blockIdx.y) * 32) + ((((int)threadIdx.x) & 1) * 16)) + ((i_1 & 1) * 8)));
+      for (int vec_1 = 0; vec_1 < 2; ++vec_1) {
+        tl_f4 __12;
+        tl_h4 v__9 = *(tl_h4*)(A_shared_local_cast_4 + (vec_1 * 4));
+        ((float4*)(&__12))[0] = tl::cvt_half_to_float_x4(((tl::half4_t*)(&v__9))[0]);
+        *(tl_f4*)(B_deq + ((i_1 * 8) + (vec_1 * 4))) = tl::mul4(*(tl_f4*)(B_deq + ((i_1 * 8) + (vec_1 * 4))), __12);
+      }
+    }
+    #pragma unroll
+    for (int i_2 = 0; i_2 < 2; ++i_2) {
+      Ct_local_clear[i_2] = 0x0p+0f/*0.000000e+00*/;
+      #pragma unroll
+      for (int rv = 0; rv < 16; ++rv) {
+        Ct_local_clear[i_2] = (Ct_local_clear[i_2] + B_deq[((i_2 * 16) + rv)]);
+      }
+      Ct_local_clear[i_2] = tl::AllReduce<tl::SumOp, 2, 1, 0>::run(Ct_local_clear[i_2]);
+      Ct_local[i_2] = (Ct_local[i_2] + Ct_local_clear[i_2]);
+    }
+  }
+  if ((((int)threadIdx.x) % 2) == 0) {
+    #pragma unroll
+    for (int i_3 = 0; i_3 < 2; ++i_3) {
+      C[((((((int)blockIdx.x) * 2048) + (i_3 * 1024)) + ((((int)threadIdx.x) >> 1) * 16)) + ((int)blockIdx.y))] = Ct_local[i_3];
+    }
+  }
+}
+

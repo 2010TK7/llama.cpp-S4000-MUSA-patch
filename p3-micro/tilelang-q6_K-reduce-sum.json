@@ -1,0 +1,242 @@
+{
+  "format": "q6_K",
+  "config": {
+    "block_N": 128,
+    "block_K": 32,
+    "threads": 128,
+    "num_stages": 0
+  },
+  "cells": [
+    {
+      "m": 13824,
+      "n": 1,
+      "k": 5120,
+      "complete": true,
+      "synthetic": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 0.00022125244140625,
+        "max_rel": 0.0008201118240524872
+      },
+      "real_gguf": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 2.6226043701171875e-06,
+        "max_rel": 0.005446428571428572
+      },
+      "performance": {
+        "latency_ms": 1.6924180000000002,
+        "tokens_per_sec": 590.870576890579,
+        "effective_gbps": 34.306418390728524
+      }
+    },
+    {
+      "m": 13824,
+      "n": 2,
+      "k": 5120,
+      "complete": true,
+      "synthetic": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 0.00030517578125,
+        "max_rel": 0.0017303138850100176
+      },
+      "real_gguf": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 3.337860107421875e-06,
+        "max_rel": 0.005474860335195531
+      },
+      "performance": {
+        "latency_ms": 0.7494757209302157,
+        "tokens_per_sec": 2668.5320740179404,
+        "effective_gbps": 77.46855352157041
+      }
+    },
+    {
+      "m": 13824,
+      "n": 4,
+      "k": 5120,
+      "complete": true,
+      "synthetic": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 0.000274658203125,
+        "max_rel": 0.004186556821681552
+      },
+      "real_gguf": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 2.86102294921875e-06,
+        "max_rel": 0.01648481973434535
+      },
+      "performance": {
+        "latency_ms": 8.157458909090911,
+        "tokens_per_sec": 490.34877706123444,
+        "effective_gbps": 7.11751056879923
+      }
+    },
+    {
+      "m": 13824,
+      "n": 6,
+      "k": 5120,
+      "complete": true,
+      "synthetic": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 0.000274658203125,
+        "max_rel": 0.010636704119850187
+      },
+      "real_gguf": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 2.9802322387695312e-06,
+        "max_rel": 0.006870229007633588
+      },
+      "performance": {
+        "latency_ms": 0.7436380000000063,
+        "tokens_per_sec": 8068.441903184008,
+        "effective_gbps": 78.07669860873101
+      }
+    },
+    {
+      "m": 13824,
+      "n": 8,
+      "k": 5120,
+      "complete": true,
+      "synthetic": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 0.000274658203125,
+        "max_rel": 0.08459147424511546
+      },
+      "real_gguf": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 3.0994415283203125e-06,
+        "max_rel": 0.25806451612903225
+      },
+      "performance": {
+        "latency_ms": 15.66569166666668,
+        "tokens_per_sec": 510.6700789357632,
+        "effective_gbps": 3.706239164884195
+      }
+    },
+    {
+      "m": 5120,
+      "n": 1,
+      "k": 5120,
+      "complete": true,
+      "synthetic": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 0.000213623046875,
+        "max_rel": 0.0445945945945946
+      },
+      "real_gguf": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 3.814697265625e-06,
+        "max_rel": 0.0007487249436603012
+      },
+      "performance": {
+        "latency_ms": 1.98611045833333,
+        "tokens_per_sec": 503.49666898142345,
+        "effective_gbps": 10.827192369776531
+      }
+    },
+    {
+      "m": 5120,
+      "n": 2,
+      "k": 5120,
+      "complete": true,
+      "synthetic": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 0.0002288818359375,
+        "max_rel": 0.015953947368421054
+      },
+      "real_gguf": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 3.814697265625e-06,
+        "max_rel": 0.005017367811655731
+      },
+      "performance": {
+        "latency_ms": 0.7472659090908931,
+        "tokens_per_sec": 2676.4234466860066,
+        "effective_gbps": 28.776904898767942
+      }
+    },
+    {
+      "m": 5120,
+      "n": 4,
+      "k": 5120,
+      "complete": true,
+      "synthetic": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 0.000244140625,
+        "max_rel": 0.003986710963455149
+      },
+      "real_gguf": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 4.76837158203125e-06,
+        "max_rel": 0.007399577167019027
+      },
+      "performance": {
+        "latency_ms": 3.0434497692307776,
+        "tokens_per_sec": 1314.2980181371572,
+        "effective_gbps": 7.065666145505357
+      }
+    },
+    {
+      "m": 5120,
+      "n": 6,
+      "k": 5120,
+      "complete": true,
+      "synthetic": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 0.00030517578125,
+        "max_rel": 0.011860707847044311
+      },
+      "real_gguf": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 4.76837158203125e-06,
+        "max_rel": 0.004425273909195414
+      },
+      "performance": {
+        "latency_ms": 4.416307736842129,
+        "tokens_per_sec": 1358.6009756399553,
+        "effective_gbps": 4.8692258966935995
+      }
+    },
+    {
+      "m": 5120,
+      "n": 8,
+      "k": 5120,
+      "complete": true,
+      "synthetic": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 0.000274658203125,
+        "max_rel": 0.056142668428005284
+      },
+      "real_gguf": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 4.76837158203125e-06,
+        "max_rel": 0.005825242718446602
+      },
+      "performance": {
+        "latency_ms": 0.7514362424242568,
+        "tokens_per_sec": 10646.27914963309,
+        "effective_gbps": 28.617198354213745
+      }
+    }
+  ],
+  "complete": true
+}

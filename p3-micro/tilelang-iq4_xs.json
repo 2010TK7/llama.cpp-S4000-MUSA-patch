@@ -1,0 +1,210 @@
+{
+  "format": "iq4_xs",
+  "config": {
+    "block_N": 128,
+    "block_K": 32,
+    "threads": 128,
+    "num_stages": 0
+  },
+  "cells": [
+    {
+      "m": 13824,
+      "n": 1,
+      "k": 5120,
+      "complete": true,
+      "synthetic": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 0.00341796875,
+        "max_rel": 0.022451456310679612
+      },
+      "real_gguf": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 3.337860107421875e-06,
+        "max_rel": 0.0010666116157445637
+      },
+      "performance": {
+        "latency_ms": 4.427684,
+        "tokens_per_sec": 225.85170938124762,
+        "effective_gbps": 8.492313362922918
+      }
+    },
+    {
+      "m": 13824,
+      "n": 2,
+      "k": 5120,
+      "complete": true,
+      "synthetic": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 0.0029296875,
+        "max_rel": 0.007184305056645482
+      },
+      "real_gguf": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 2.6226043701171875e-06,
+        "max_rel": 0.0046801872074883
+      },
+      "performance": {
+        "latency_ms": 18.012684899999996,
+        "tokens_per_sec": 111.03286440101999,
+        "effective_gbps": 2.0874889117723927
+      }
+    },
+    {
+      "m": 13824,
+      "n": 4,
+      "k": 5120,
+      "complete": true,
+      "synthetic": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 0.0048828125,
+        "max_rel": 0.014646649578908825
+      },
+      "real_gguf": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 3.337860107421875e-06,
+        "max_rel": 0.014020707506471096
+      },
+      "performance": {
+        "latency_ms": 40.26010399999999,
+        "tokens_per_sec": 99.35394106284477,
+        "effective_gbps": 0.9339588392518808
+      }
+    },
+    {
+      "m": 13824,
+      "n": 6,
+      "k": 5120,
+      "complete": true,
+      "synthetic": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 0.003662109375,
+        "max_rel": 0.13565891472868216
+      },
+      "real_gguf": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 3.337860107421875e-06,
+        "max_rel": 0.01061034761519806
+      },
+      "performance": {
+        "latency_ms": 57.521537333333335,
+        "tokens_per_sec": 104.30875595744972,
+        "effective_gbps": 0.6536904565346224
+      }
+    },
+    {
+      "m": 13824,
+      "n": 8,
+      "k": 5120,
+      "complete": true,
+      "synthetic": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 0.003662109375,
+        "max_rel": 0.017525035765379112
+      },
+      "real_gguf": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 4.291534423828125e-06,
+        "max_rel": 0.06495098039215687
+      },
+      "performance": {
+        "latency_ms": 77.3592485,
+        "tokens_per_sec": 103.41362093247325,
+        "effective_gbps": 0.48606056456197344
+      }
+    },
+    {
+      "m": 5120,
+      "n": 1,
+      "k": 5120,
+      "complete": true,
+      "synthetic": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 0.003173828125,
+        "max_rel": 0.04029605263157895
+      },
+      "real_gguf": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 4.291534423828125e-06,
+        "max_rel": 0.0012647994575705418
+      },
+      "performance": {
+        "latency_ms": 5.642059933333334,
+        "tokens_per_sec": 177.24022995431017,
+        "effective_gbps": 2.4683183384357053
+      }
+    },
+    {
+      "m": 5120,
+      "n": 2,
+      "k": 5120,
+      "complete": true,
+      "synthetic": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 0.003173828125,
+        "max_rel": 0.08253968253968254
+      },
+      "real_gguf": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 4.291534423828125e-06,
+        "max_rel": 0.001657726121293399
+      },
+      "performance": {
+        "latency_ms": 7.015466119999995,
+        "tokens_per_sec": 285.08440719260454,
+        "effective_gbps": 1.9850997441635438
+      }
+    },
+    {
+      "m": 5120,
+      "n": 4,
+      "k": 5120,
+      "complete": true,
+      "synthetic": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 0.0029296875,
+        "max_rel": 0.016033066554338667
+      },
+      "real_gguf": {
+        "pass": true,
+        "mismatches": 0,
+        "max_abs": 4.291534423828125e-06,
+        "max_rel": 0.0018449635470912066
+      },
+      "performance": {
+        "latency_ms": 12.819743857142855,
+        "tokens_per_sec": 312.01871461505806,
+        "effective_gbps": 1.0863243568037861
+      }
+    },
+    {
+      "m": 5120,
+      "n": 6,
+      "k": 5120,
+      "complete": false,
+      "synthetic": {
+        "pass": false,
+        "mismatches": 1,
+        "max_abs": 0.00341796875,
+        "max_rel": 0.005855883622018122
+      },
+      "death": "numeric",
+      "error": "numeric death iq4_xs (5120, 6, 5120) synthetic",
+      "traceback": "Traceback (most recent call last):\n  File \"/root/p3-micro/run_tilelang.py\", line 76, in main\n    raise RuntimeError(f'numeric death {fmt} {key} {data_name}')\nRuntimeError: numeric death iq4_xs (5120, 6, 5120) synthetic\n"
+    }
+  ]
+}

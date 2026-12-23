@@ -1,0 +1,74 @@
+#include <tl_templates/musa/common.h>
+#include <tl_templates/musa/cvt.h>
+#include <tl_templates/musa/fop.h>
+#include <tl_templates/musa/accelerated_ops.h>
+#include <tl_templates/musa/intrin.h>
+#include <tl_templates/musa/gemm.h>
+#include <tl_templates/musa/copy.h>
+#include <tl_templates/musa/barrier.h>
+#include <tl_templates/musa/reduce.h>
+#include <tl_templates/musa/scan.h>
+#include <tl_templates/musa/threadblock_swizzle.h>
+#include <tl_templates/musa/debug.h>
+
+extern "C" __global__ void kernel_kernel(const half_t* __restrict__ A, float* __restrict__ C, const half_t* __restrict__ D, const uchar* __restrict__ QH, const uchar* __restrict__ QL, const signed char* __restrict__ Scales);
+extern "C" __global__ void __launch_bounds__(128, 1) kernel_kernel(const half_t* __restrict__ A, float* __restrict__ C, const half_t* __restrict__ D, const uchar* __restrict__ QH, const uchar* __restrict__ QL, const signed char* __restrict__ Scales) {
+  float Ct_local[16];
+  extern __shared__ __align__(4096) half_t A_shared[];
+  half_t B_deq[32];
+  #pragma unroll
+  for (int i = 0; i < 4; ++i) {
+    float broadcast_var = 0x0p+0f/*0.000000e+00*/;
+    *(tl_f4*)(Ct_local + (i * 4)) = (tl_f4{static_cast<float>(broadcast_var), static_cast<float>(broadcast_var), static_cast<float>(broadcast_var), static_cast<float>(broadcast_var)});
+  }
+  for (int ko = 0; ko < 160; ++ko) {
+    __syncthreads_lm();
+    tl::cp_async_gs<8>((&(A_shared[(((((((int)threadIdx.x) >> 3) * 32) + (((((((int)threadIdx.x) & 63) >> 5) + ((((int)threadIdx.x) & 7) >> 2)) & 1) * 16)) + (((((((int)threadIdx.x) & 31) >> 4) + ((((int)threadIdx.x) & 3) >> 1)) & 1) * 8)) + ((((int)threadIdx.x) & 1) * 4))])), (&(A[((((((int)threadIdx.x) >> 3) * 5120) + (ko * 32)) + ((((int)threadIdx.x) & 7) * 4))])));
+    tl::cp_async_commit();
+    tl::cp_async_wait<0>();
+    #pragma unroll
+    for (int i_1 = 0; i_1 < 32; ++i_1) {
+      int condval_1;
+      if ((((ko & 3) == 1) | ((ko & 3) == 3))) {
+        condval_1 = 32;
+      } else {
+        condval_1 = 0;
+      }
+      int condval_2;
+      if ((((ko & 3) == 1) | ((ko & 3) == 3))) {
+        condval_2 = 32;
+      } else {
+        condval_2 = 0;
+      }
+      uchar condval;
+      if (((0 <= ((((((((ko & 7) >> 2) * 64) + ((i_1 >> 4) * 16)) + (((i_1 & 3) >> 1) * 8)) + ((((int)threadIdx.x) & 3) * 2)) + condval_1) + (i_1 & 1))) && (((((((((ko & 7) >> 2) * 64) + ((i_1 >> 4) * 16)) + (((i_1 & 3) >> 1) * 8)) + ((((int)threadIdx.x) & 3) * 2)) + condval_2) + (i_1 & 1)) < 128))) {
+        int64_t condval_3;
+        if ((((((int64_t)ko) & (int64_t)3) == (int64_t)1) | ((((int64_t)ko) & (int64_t)3) == (int64_t)3))) {
+          condval_3 = (int64_t)32;
+        } else {
+          condval_3 = (int64_t)0;
+        }
+        int64_t condval_4;
+        if ((((((int64_t)ko) & (int64_t)3) == (int64_t)1) | ((((int64_t)ko) & (int64_t)3) == (int64_t)3))) {
+          condval_4 = (int64_t)32;
+        } else {
+          condval_4 = (int64_t)0;
+        }
+        condval = QL[(((((((((((((int64_t)((int)blockIdx.x)) * (int64_t)327680) + (((((int64_t)i_1) & (int64_t)15) >> (int64_t)3) * (int64_t)163840)) + ((((int64_t)((int)threadIdx.x)) >> (int64_t)5) * (int64_t)40960)) + (((((int64_t)i_1) & (int64_t)7) >> (int64_t)2) * (int64_t)20480)) + (((((int64_t)((int)threadIdx.x)) & (int64_t)31) >> (int64_t)2) * (int64_t)2560)) + ((((int64_t)ko) >> (int64_t)2) * (int64_t)64)) + ((((int64_t)i_1) >> (int64_t)4) * (int64_t)16)) + (((((int64_t)i_1) & (int64_t)3) >> (int64_t)1) * (int64_t)8)) + ((((int64_t)((int)threadIdx.x)) & (int64_t)3) * (int64_t)2)) + condval_4) + (((int64_t)i_1) & (int64_t)1))];
+      } else {
+        condval = (uchar)0;
+      }
+      uchar ql = condval;
+      uchar qh = QH[((((((((((((int)blockIdx.x) * 163840) + (((i_1 & 15) >> 3) * 81920)) + ((((int)threadIdx.x) >> 5) * 20480)) + (((i_1 & 7) >> 2) * 10240)) + (((((int)threadIdx.x) & 31) >> 2) * 1280)) + ((ko >> 2) * 32)) + ((i_1 >> 4) * 16)) + (((i_1 & 3) >> 1) * 8)) + ((((int)threadIdx.x) & 3) * 2)) + (i_1 & 1))];
+      signed char scale = Scales[(((((((((int)blockIdx.x) * 40960) + (((i_1 & 15) >> 3) * 20480)) + ((((int)threadIdx.x) >> 5) * 5120)) + (((i_1 & 7) >> 2) * 2560)) + (((((int)threadIdx.x) & 31) >> 2) * 320)) + (ko * 2)) + (i_1 >> 4))];
+      B_deq[i_1] = ((D[((((((((int)blockIdx.x) * 2560) + (((i_1 & 15) >> 3) * 1280)) + ((((int)threadIdx.x) >> 5) * 320)) + (((i_1 & 7) >> 2) * 160)) + (((((int)threadIdx.x) & 31) >> 2) * 20)) + (ko >> 3))] * ((half_t)scale)) * ((half_t)((((((int)ql) >> (((ko & 3) >> 1) * 4)) & 15) | (((((int)qh) >> ((ko & 3) * 2)) & 3) << 4)) - 32)));
+    }
+    __syncthreads_lm();
+    tl::gemm_rs<128, 16, 32, 4, 1, 0, 1, 0, 32, 32, 0, 0, 16, 16, 16>((&(B_deq[0])), (&(A_shared[0])), (&(Ct_local[0])));
+  }
+  #pragma unroll
+  for (int i_2 = 0; i_2 < 16; ++i_2) {
+    C[(((((((((int)blockIdx.x) * 2048) + ((i_2 >> 3) * 1024)) + ((((int)threadIdx.x) >> 5) * 256)) + (((i_2 & 7) >> 1) * 64)) + (((((int)threadIdx.x) & 31) >> 3) * 16)) + ((i_2 & 1) * 8)) + (((int)threadIdx.x) & 7))] = Ct_local[i_2];
+  }
+}
+
